@@ -17,7 +17,7 @@ hugo server --bind 0.0.0.0
 
 提交时先在主题仓库提交修复，再在主仓库记录新的子模块提交指针；推送时也先推送主题提交，确保 CI 能拉取对应版本。
 
-CI 固定使用 Hugo 0.168.0 和 Dart Sass 1.105.2 官方 Linux 二进制；PR 只运行检查，master 推送和手动触发继续部署 GitHub Pages。构建遇到警告就失败，避免未来兼容性问题被忽略。
+CI 固定使用 Hugo 0.168.0 和 Dart Sass 1.105.2 官方 Linux 二进制；PR、master 推送和手动触发均仅运行检查；生产站点由 Cloudflare Pages 部署，站点规范地址以 `hugo.toml` 中的 `baseURL` 为准。构建遇到警告就失败，避免未来兼容性问题被忽略。
 
 ## 本地检查
 
